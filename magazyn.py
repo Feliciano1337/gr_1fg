@@ -1,4 +1,3 @@
-%%writefile magazyn.py
 import pandas as pd
 import random
 
@@ -67,6 +66,9 @@ def wydanie(df: pd.DataFrame, nazwa: str, n: int) -> pd.DataFrame:
     
     if obecny_stan < n:
         raise ValueError(f"Za mało towaru '{df_copy.at[idx, 'nazwa']}'! Dostępne: {obecny_stan}, żądano: {n}.")
+        
+    df_copy.at[idx, "liczba"] -= int(n)
+    return df_copy
         
     df_copy.at[idx, "liczba"] -= int(n)
     return df_copy
