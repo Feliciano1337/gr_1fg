@@ -1,4 +1,3 @@
-%%writefile app.py
 import streamlit as st
 import pandas as pd
 import magazyn
@@ -56,4 +55,5 @@ else:
     widok_df = st.session_state.towary
 
 # Wyświetlenie tabeli
+st.dataframe(widok_df, use_container_width=True, hide_index=True)
 st.dataframe(widok_df, use_container_width=True, hide_index=True)
